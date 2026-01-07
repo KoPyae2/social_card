@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chico - Connect With Me</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: linear-gradient(
+          135deg,
+          #0f1419 0%,
+          #1a1f3a 50%,
+          #2d1b4e 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 440px;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+      }
+
+      .card {
+        background: linear-gradient(
+          135deg,
+          rgba(15, 20, 50, 0.9),
+          rgba(20, 25, 60, 0.8)
+        );
+        border: 1px solid rgba(72, 198, 239, 0.3);
+        border-radius: 24px;
+        padding: 40px 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cyber-corner {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(72, 198, 239, 0.5);
+      }
+
+      .cyber-corner.top-left {
+        top: 15px;
+        left: 15px;
+        border-right: none;
+        border-bottom: none;
+      }
+
+      .cyber-corner.top-right {
+        top: 15px;
+        right: 15px;
+        border-left: none;
+        border-bottom: none;
+      }
+
+      .cyber-corner.bottom-left {
+        bottom: 15px;
+        left: 15px;
+        border-right: none;
+        border-top: none;
+      }
+
+      .cyber-corner.bottom-right {
+        bottom: 15px;
+        right: 15px;
+        border-left: none;
+        border-top: none;
+      }
+
+      .profile-section {
+        text-align: center;
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      .profile-wrapper {
+        position: relative;
+        width: 140px;
+        height: 140px;
+        margin: 0 auto 25px;
+      }
+
+      .profile-wrapper::before {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        background: linear-gradient(135deg, #48c6ef, #6f86d6);
+        border-radius: 50%;
+        z-index: 0;
+      }
+
+      .profile-image {
+        position: relative;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid rgba(10, 14, 39, 0.9);
+        box-shadow: 0 10px 30px rgba(72, 198, 239, 0.4);
+        z-index: 1;
+        background: linear-gradient(135deg, #48c6ef, #6f86d6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 60px;
+        color: white;
+      }
+
+      .profile-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .name {
+        font-size: 38px;
+        font-weight: 900;
+        background: linear-gradient(135deg, #48c6ef, #6f86d6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .tagline {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .phone-section {
+        background: rgba(72, 198, 239, 0.08);
+        border: 1px solid rgba(72, 198, 239, 0.3);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin: 25px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .phone-section:hover {
+        background: rgba(72, 198, 239, 0.12);
+        border-color: rgba(72, 198, 239, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .phone-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+      }
+
+      .phone-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #48c6ef, #6f86d6);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: white;
+      }
+
+      .phone-details {
+        flex: 1;
+      }
+
+      .phone-label {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 3px;
+      }
+
+      .phone-number {
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .copy-btn {
+        background: linear-gradient(135deg, #48c6ef, #6f86d6);
+        border: none;
+        color: white;
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(72, 198, 239, 0.3);
+      }
+
+      .copy-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(72, 198, 239, 0.5);
+      }
+
+      .copy-btn:active {
+        transform: scale(0.95);
+      }
+
+      .copy-btn.copied {
+        background: linear-gradient(135deg, #52c234, #61b252);
+      }
+
+      .social-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 25px;
+      }
+
+      .social-button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px 15px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .social-button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .social-button:active {
+        transform: translateY(-2px);
+      }
+
+      .social-icon {
+        font-size: 28px;
+        z-index: 1;
+      }
+
+      .social-text {
+        z-index: 1;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .facebook {
+        background: linear-gradient(135deg, #1877f2, #0a5dcc);
+        color: white;
+      }
+
+      .instagram {
+        background: linear-gradient(
+          135deg,
+          #f09433 0%,
+          #e6683c 25%,
+          #dc2743 50%,
+          #cc2366 75%,
+          #bc1888 100%
+        );
+        color: white;
+      }
+
+      .tiktok {
+        background: linear-gradient(135deg, #69c9d0 0%, #ee1d52 100%);
+        color: white;
+      }
+
+      .youtube {
+        background: linear-gradient(135deg, #ff0000, #cc0000);
+        color: white;
+      }
+
+      .wechat {
+        background: linear-gradient(135deg, #09b83e, #07952f);
+        color: white;
+      }
+
+      .telegram {
+        background: linear-gradient(135deg, #0088cc, #006ba3);
+        color: white;
+      }
+
+      .footer {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(72, 198, 239, 0.2);
+        text-align: center;
+      }
+
+      .scan-text {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .toast {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #52c234, #61b252);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 10px 30px rgba(82, 194, 52, 0.4);
+        z-index: 1000;
+        opacity: 0;
+        transform: translateX(400px);
+        transition: all 0.4s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      @media (max-width: 480px) {
+        .card {
+          padding: 30px 20px;
+        }
+
+        .name {
+          font-size: 32px;
+        }
+
+        .phone-number {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="cyber-corner top-left"></div>
+        <div class="cyber-corner top-right"></div>
+        <div class="cyber-corner bottom-left"></div>
+        <div class="cyber-corner bottom-right"></div>
+
+        <div class="profile-section">
+          <div class="profile-wrapper">
+            <div class="profile-image">
+               <img src="./assets/profile.jpg" alt="Chico">
+            </div>
+          </div>
+          <h1 class="name">Chico</h1>
+          <p class="tagline">Digital Connection Hub</p>
+        </div>
+
+        <!-- Phone Number Section -->
+        <div class="phone-section">
+          <div class="phone-info">
+            <div class="phone-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="phone-details">
+              <div class="phone-label">Phone Number</div>
+              <div class="phone-number" id="phoneNumber">+959264785110</div>
+            </div>
+          </div>
+          <button class="copy-btn" onclick="copyPhone()">
+            <i class="fas fa-copy" id="copyIcon"></i>
+          </button>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.facebook.com/share/1R6oWy8uPt/?mibextid=wwXIfr" target="_blank" class="social-button facebook">
+            <i class="social-icon fab fa-facebook-f"></i>
+            <span class="social-text">Facebook</span>
+          </a>
+
+          <a href="#" class="social-button instagram">
+            <i class="social-icon fab fa-instagram"></i>
+            <span class="social-text">Instagram</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@castleofclover?_r=1&_t=ZS-92rvoPJzc5R" target="_blank" class="social-button tiktok">
+            <i class="social-icon fab fa-tiktok"></i>
+            <span class="social-text">TikTok</span>
+          </a>
+
+          <a href="#" class="social-button youtube">
+            <i class="social-icon fab fa-youtube"></i>
+            <span class="social-text">YouTube</span>
+          </a>
+
+          <a href="javascript:void(0)" onclick="downloadWeChatQR()" class="social-button wechat">
+            <i class="social-icon fab fa-weixin"></i>
+            <span class="social-text">WeChat</span>
+          </a>
+
+          <a href="https://t.me/chicorota1" target="_blank" class="social-button telegram">
+            <i class="social-icon fab fa-telegram-plane"></i>
+            <span class="social-text">Telegram</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i>
+      <span id="toastMessage">Phone number copied!</span>
+    </div>
+
+    <script>
+      function copyPhone() {
+        const phoneNumber = document.getElementById("phoneNumber").textContent;
+        const copyBtn = document.querySelector(".copy-btn");
+        const copyIcon = document.getElementById("copyIcon");
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+
+        navigator.clipboard.writeText(phoneNumber).then(() => {
+          // Change button appearance
+          copyBtn.classList.add("copied");
+          copyIcon.className = "fas fa-check";
+
+          // Show toast notification
+          toastMessage.textContent = "Phone number copied!";
+          toast.classList.add("show");
+
+          // Reset after 2 seconds
+          setTimeout(() => {
+            copyBtn.classList.remove("copied");
+            copyIcon.className = "fas fa-copy";
+            toast.classList.remove("show");
+          }, 2000);
+        });
+      }
+
+      function downloadWeChatQR() {
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+
+        // Create a temporary link element
+        const link = document.createElement('a');
+        link.href = './assets/wechat_qr.jpg';
+        link.download = 'Chico_WeChat_QR.jpg';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // Show toast notification
+        toastMessage.textContent = "WeChat QR code downloaded!";
+        toast.classList.add("show");
+
+        // Reset after 2 seconds
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2000);
+      }
+    </script>
+  </body>
+</html>
